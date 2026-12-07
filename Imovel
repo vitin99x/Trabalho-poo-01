@@ -1,0 +1,104 @@
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Imovel {
+
+    private int codigoRegistro;
+    private List<ContaEnergia> contas;
+
+    public Imovel(int codigoRegistro) {
+        this.codigoRegistro = codigoRegistro;
+        this.contas = new ArrayList<>();
+    }
+
+    public void adicionarConta(ContaEnergia conta) {
+
+        if (contas.size() >= 12) {
+            throw new IllegalStateException(
+                "O imóvel já possui 12 contas cadastradas."
+            );
+        }
+
+        contas.add(conta);
+    }
+
+    public double calcularMedia() {
+
+        if (contas.isEmpty()) {
+            return 0;
+        }
+
+        double soma = 0;
+
+        for (ContaEnergia conta : contas) {
+            soma += conta.calcularValor();
+        }
+
+        return soma / contas.size();
+    }
+
+    public ContaEnergia contaMaisCara() {
+
+        if (contas.isEmpty()) {
+            return null;
+        }
+
+        ContaEnergia maior = contas.get(0);
+
+        for (ContaEnergia conta : contas) {
+            if (conta.calcularValor() > maior.calcularValor()) {
+                maior = conta;
+            }
+        }
+
+        return maior;
+    }
+
+    public String relatorioAcimaDaMedia() {
+
+        double media = calcularMedia();
+
+        StringBuilder relatorio = new StringBuilder();
+
+        relatorio.append("CONTAS ACIMA DA MEDIA\n");
+        relatorio.append("Media: R$ ")
+                 .append(String.format("%.2f", media))
+                 .append("\n\n");
+
+        for (ContaEnergia conta : contas) {
+
+            if (conta.calcularValor() > media) {
+                relatorio.append(conta.resumo()).append("\n");
+            }
+        }
+
+        return relatorio.toString();
+    }
+
+    public String resumoAnual() {
+
+        StringBuilder relatorio = new StringBuilder();
+
+        relatorio.append("RESUMO ANUAL DO IMOVEL\n");
+        relatorio.append("Codigo: ")
+                 .append(codigoRegistro)
+                 .append("\n\n");
+
+        for (ContaEnergia conta : contas) {
+            relatorio.append(conta.resumo()).append("\n");
+        }
+
+        relatorio.append("\nMedia das contas: R$ ")
+                 .append(String.format("%.2f", calcularMedia()));
+
+        ContaEnergia maior = contaMaisCara();
+
+        if (maior != null) {
+            relatorio.append("\nConta mais cara: ")
+                     .append(maior.resumo());
+        }
+
+        return relatorio.toString();
+    }
+}
