@@ -1,0 +1,35 @@
+
+public class App {
+
+    public static void main(String[] args) {
+
+        Imovel imovel = new Imovel(1001);
+
+        // Cadastro das 12 contas de energia.
+
+        imovel.adicionarConta(new ContaEnergia("Janeiro", 1000, 1080));
+        imovel.adicionarConta(new ContaEnergia("Fevereiro", 1080, 1190));
+        imovel.adicionarConta(new ContaEnergia("Marco", 1190, 1270));
+        imovel.adicionarConta(new ContaEnergia("Abril", 1270, 1390));
+        imovel.adicionarConta(new ContaEnergia("Maio", 1390, 1470));
+        imovel.adicionarConta(new ContaEnergia("Junho", 1470, 1590));
+        imovel.adicionarConta(new ContaEnergia("Julho", 1590, 1710));
+        imovel.adicionarConta(new ContaEnergia("Agosto", 1710, 1790));
+        imovel.adicionarConta(new ContaEnergia("Setembro", 1790, 1910));
+        imovel.adicionarConta(new ContaEnergia("Outubro", 1910, 1990));
+        imovel.adicionarConta(new ContaEnergia("Novembro", 1990, 2110));
+        imovel.adicionarConta(new ContaEnergia("Dezembro", 2110, 2230));
+
+        // Exibindo os relatórios.
+
+        System.out.println("IMOVEL: 1001");
+
+        System.out.println("\n" + imovel.resumoAnual());
+
+        System.out.println("\n" + imovel.relatorioAcimaDaMedia());
+
+        System.out.println("\nCONTA MAIS CARA:");
+
+        System.out.println(imovel.contaMaisCara().resumo());
+    }
+}
