@@ -1,0 +1,75 @@
+
+public class ContaEnergia {
+
+    private String mesReferencia;
+    private double leituraAnterior;
+    private double leituraAtual;
+
+    private static final double TARIFA = 0.92;
+    private static final double CONTRIBUICAO = 0.025;
+    private static final double ICMS = 0.22;
+
+    public ContaEnergia(String mesReferencia,
+                        double leituraAnterior,
+                        double leituraAtual) {
+
+        if (leituraAtual < leituraAnterior) {
+            throw new IllegalArgumentException(
+                "A leitura atual não pode ser menor que a anterior."
+            );
+        }
+
+        this.mesReferencia = mesReferencia;
+        this.leituraAnterior = leituraAnterior;
+        this.leituraAtual = leituraAtual;
+    }
+
+    public double calcularConsumo() {
+        return leituraAtual - leituraAnterior;
+    }
+
+    public double calcularValor() {
+
+        double consumo = calcularConsumo();
+        double valorConsumo = consumo * TARIFA;
+
+        if (consumo < 90) {
+            return valorConsumo;
+        }
+
+        double contribuicao = valorConsumo * CONTRIBUICAO;
+        double subtotal = valorConsumo + contribuicao;
+        double imposto = subtotal * ICMS;
+
+        return subtotal + imposto;
+    }
+
+    public String resumo() {
+        return String.format(
+            "%s | Consumo: %.2f KWh | Valor: R$ %.2f",
+            mesReferencia,
+            calcularConsumo(),
+            calcularValor()
+        );
+    }
+
+    public ContaEnergia comparar(ContaEnergia outra) {
+        if (this.calcularValor() >= outra.calcularValor()) {
+            return this;
+        }
+
+        return outra;
+    }
+
+    public String getMesReferencia() {
+        return mesReferencia;
+    }
+
+    public double getLeituraAnterior() {
+        return leituraAnterior;
+    }
+
+    public double getLeituraAtual() {
+        return leituraAtual;
+    }
+}
