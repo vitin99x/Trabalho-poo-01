@@ -35,3 +35,36 @@ O projeto possui três classes principais:
 - Programação Orientada a Objetos
 - UML
 - GitHub
+
+
+```mermaid
+classDiagram
+    class ContaEnergia {
+        -String mesReferencia
+        -double leituraAnterior
+        -double leituraAtual
+        +calcularConsumo() double
+        +calcularValor() double
+        +resumo() String
+        +comparar(ContaEnergia) ContaEnergia
+    }
+
+    class Imovel {
+        -int codigoRegistro
+        -List contas
+        +adicionarConta(ContaEnergia) void
+        +calcularMedia() double
+        +contaMaisCara() ContaEnergia
+        +relatorioAcimaDaMedia() String
+        +resumoAnual() String
+    }
+
+    class App {
+        +main(String[]) void
+    }
+
+    Imovel "1" *-- "0..12" ContaEnergia
+    App ..> Imovel
+    App ..> ContaEnergia
+```
+
